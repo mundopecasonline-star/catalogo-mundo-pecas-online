@@ -1,126 +1,113 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUNDO PEÇAS ONLINE</title>
+<title>MUNDO PEÇAS ONLINE | Catálogo</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f4f7;color:#222}
-header{background:#101820;color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;color:#ffb000;font-size:27px}
-header p{margin:8px 0 0}
-.banner{background:#ffb000;color:#111;text-align:center;padding:17px;font-weight:bold}
-.container{max-width:1100px;margin:auto;padding:20px}
-h2{text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.product{background:white;border-radius:12px;padding:15px;box-shadow:0 3px 12px #0001;text-align:center}
-.product img{width:100%;height:180px;object-fit:contain;background:#f5f5f5;border-radius:8px}
-.product h3{margin:12px 0 7px}
-.price{font-size:23px;color:#159447;font-weight:bold;margin:10px}
-button{border:0;border-radius:7px;padding:12px 16px;font-weight:bold;cursor:pointer}
-.buy{background:#16a34a;color:white;width:100%}
-.cart{background:#101820;color:white;padding:20px;border-radius:12px;margin-top:25px}
-.cart button{background:#16a34a;color:white;width:100%;margin-top:12px}
-input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px}
-footer{text-align:center;background:#101820;color:white;padding:25px;margin-top:30px}
+:root{--navy:#101820;--yellow:#ffb000;--green:#168447;--bg:#f3f5f7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#20252b}
+header{background:var(--navy);color:white;text-align:center;padding:28px 16px}header h1{margin:0;color:var(--yellow);font-size:28px}header p{margin:9px 0 0}
+.banner{background:var(--yellow);color:#171717;text-align:center;padding:13px;font-weight:bold}
+.container{max-width:1120px;margin:auto;padding:20px 16px}
+.notice{background:#fff8e6;border:1px solid #f2d58b;padding:13px;border-radius:10px;font-size:13px;line-height:1.5}
+.tools{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
+input,select{width:100%;padding:13px;border:1px solid #ccd2d8;border-radius:8px;font-size:15px;background:white}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.filters button{background:#e3e7eb;color:#20252b}.filters button.active{background:var(--navy);color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.product{background:white;border-radius:12px;padding:15px;box-shadow:0 3px 12px #0000000d;display:flex;flex-direction:column}
+.photo{height:170px;border-radius:8px;background:#f0f2f4;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#68717b;font-size:13px}
+.product h3{margin:13px 0 7px;font-size:17px}.meta{font-size:12px;color:#59636e;line-height:1.55}
+.old{text-decoration:line-through;color:#7a828a;font-size:13px;margin-top:12px}
+.price{font-size:23px;color:var(--green);font-weight:bold;margin:3px 0}
+.discount{font-size:12px;color:#a05c00;font-weight:bold}
+.source{font-size:12px;margin:10px 0;color:#244e82}
+a{color:#185c9d}
+button{border:0;border-radius:7px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.buy{background:#168447;color:white;width:100%;margin-top:auto}
+.cart{background:var(--navy);color:white;padding:20px;border-radius:12px;margin-top:25px}
+.cart button{background:#168447;color:white;width:100%;margin-top:12px}
+.cartline{padding:8px 0;border-bottom:1px solid #ffffff22;font-size:14px}
+.remove{background:#48515a!important;width:auto!important;padding:5px 9px!important;margin:0 0 0 8px!important}
+footer{text-align:center;background:var(--navy);color:white;padding:25px;margin-top:30px;font-size:13px}
+.empty{background:white;padding:24px;border-radius:10px;text-align:center;color:#58616a}
+@media(min-width:650px){.tools{grid-template-columns:2fr 1fr}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🔧 MUNDO PEÇAS ONLINE</h1>
-<p>Peças e ferramentas com praticidade e segurança</p>
-</header>
-
-<div class="banner">
-🚚 ENVIAMOS PARA TODO O BRASIL | PAGAMENTO VIA PIX OU CARTÃO
+<header><h1>🔧 MUNDO PEÇAS ONLINE</h1><p>Peças automotivas, peças para motos e ferramentas</p></header>
+<div class="banner">🚚 ENVIAMOS PARA TODO O BRASIL · PEDIDOS PELO WHATSAPP</div>
+<main class="container">
+<div class="notice"><b>Condições promocionais da loja</b><br>
+Até R$ 200: 20% · Acima de R$ 200 até R$ 500: 10% · Acima de R$ 500 até R$ 1.000: 15% · Acima de R$ 1.000: 40%.<br>
+Os preços de referência são consultas em lojas online e precisam ser reconfirmados antes da venda. Disponibilidade, frete e compatibilidade serão confirmados pelo WhatsApp.</div>
+<h2 style="text-align:center;margin:24px 0 8px">Catálogo de produtos</h2>
+<div class="tools">
+<input id="search" placeholder="Buscar produto, código ou modelo..." oninput="renderProducts()">
+<select id="category" onchange="renderProducts()"><option value="todos">Todas as categorias</option><option value="moto">Peças para motos</option><option value="carro">Peças para carros</option><option value="ferramentas">Ferramentas</option></select>
 </div>
-
-<div class="container">
-<h2>🛒 NOSSO CATÁLOGO</h2>
-<div class="products" id="products"></div>
-
-<div class="cart">
-<h2>Seu pedido</h2>
-<div id="cartItems">Seu carrinho está vazio.</div>
+<div class="filters">
+<button class="active" onclick="setCategory('todos',this)">Todos</button>
+<button onclick="setCategory('moto',this)">Motos</button>
+<button onclick="setCategory('carro',this)">Carros</button>
+<button onclick="setCategory('ferramentas',this)">Ferramentas</button>
+</div>
+<div id="products" class="products"></div>
+<section class="cart">
+<h2>🛒 Seu pedido</h2><div id="cartItems">Seu carrinho está vazio.</div>
 <strong id="total">Total: R$ 0,00</strong>
-
 <input id="customer" placeholder="Seu nome">
 <input id="address" placeholder="Cidade e estado para entrega">
-
 <button onclick="checkout()">FINALIZAR PEDIDO PELO WHATSAPP</button>
-</div>
-</div>
-
-<footer>
-<strong>MUNDO PEÇAS ONLINE</strong>
-<p>Atendimento pelo WhatsApp</p>
-<p>© 2026 - Todos os direitos reservados</p>
-</footer>
-
+</section>
+</main>
+<footer><b>MUNDO PEÇAS ONLINE</b><p>Atendimento pelo WhatsApp · © 2026</p></footer>
 <script>
-const whatsapp = "5544991767762";
-
-const products = [
-{name:"Kit de Ferramentas",price:149.90,img:"https://placehold.co/400x300?text=Kit+Ferramentas"},
-{name:"Jogo de Chaves",price:89.90,img:"https://placehold.co/400x300?text=Jogo+de+Chaves"},
-{name:"Kit de Soquetes",price:119.90,img:"https://placehold.co/400x300?text=Kit+de+Soquetes"},
-{name:"Acessórios Automotivos",price:59.90,img:"https://placehold.co/400x300?text=Acessorios"},
-{name:"Ferramentas Profissionais",price:199.90,img:"https://placehold.co/400x300?text=Ferramentas"}
+const whatsapp="5544991767762";
+const products=[
+{id:"MPO-MOT-0001",name:"Espelho retrovisor esquerdo Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"2018 a 2026",code:"88220KVSM21",reference:118.02,source:"https://loja.motoclubehonda.com.br/espelho-retrovisor-esquerdo-cg-160",sourceName:"Moto Clube Honda",photoNote:"Foto real disponível na página do fornecedor"},
+{id:"MPO-MOT-0002",name:"Filtro de ar original Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"2016 a 2026",code:"17211KVSF00",reference:82.81,source:"https://loja.motoclubehonda.com.br/filtro-de-ar-cg-125-cg-150-cg-160",sourceName:"Moto Clube Honda",photoNote:"Foto real disponível na página do fornecedor"},
+{id:"MPO-MOT-0003",name:"Farol / bloco óptico Honda CG 160",category:"moto",brand:"Honda",models:"CG 160",years:"2016 a 2021 conforme anúncio consultado; confirmar versão",code:"33120KVSF01",reference:551.72,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?categoria=67&loja=1114065&pg=3",sourceName:"MotoParts Peças Honda",photoNote:"Foto real disponível na página do fornecedor"}
 ];
-
-let cart=[];
-
-function money(v){
-return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-}
-
-function showProducts(){
-document.getElementById("products").innerHTML=products.map((p,i)=>`
-<div class="product">
-<img src="${p.img}" alt="${p.name}">
+function discountRate(v){if(v<=200)return .20;if(v<=500)return .10;if(v<=1000)return .15;return .40}
+function money(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function finalPrice(p){return Math.round((p.reference*(1-discountRate(p.reference))+Number.EPSILON)*100)/100}
+function renderProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+const cat=document.getElementById("category").value;
+const list=products.filter(p=>(cat==="todos"||p.category===cat)&&[p.name,p.code,p.models,p.brand].join(" ").toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.length?list.map(p=>`
+<article class="product">
+<div class="photo">📷<br>${p.photoNote}<br><a href="${p.source}" target="_blank" rel="noopener">Abrir foto no fornecedor</a></div>
 <h3>${p.name}</h3>
-<div class="price">${money(p.price)}</div>
-<button class="buy" onclick="add(${i})">ADICIONAR AO CARRINHO</button>
-</div>`).join("");
+<div class="meta"><b>Código da loja:</b> ${p.id}<br><b>Marca:</b> ${p.brand}<br><b>Código da peça:</b> ${p.code}<br><b>Aplicação:</b> ${p.models}<br><b>Anos:</b> ${p.years}</div>
+<div class="old">Referência pesquisada: ${money(p.reference)}</div>
+<div class="discount">${Math.round(discountRate(p.reference)*100)}% DE DESCONTO</div>
+<div class="price">${money(finalPrice(p))}</div>
+<div class="source">Preço consultado em: ${p.sourceName}<br><a href="${p.source}" target="_blank" rel="noopener">Conferir preço, estoque e imagens</a></div>
+<button class="buy" onclick="add('${p.id}')">ADICIONAR AO CARRINHO</button>
+</article>`).join(""):'<div class="empty">Nenhum produto encontrado nesta categoria. Novos itens serão adicionados após conferência de preço, código, aplicação e foto.</div>';
 }
-
-function add(i){
-cart.push(products[i]);
-showCart();
-}
-
+function setCategory(cat,btn){document.getElementById("category").value=cat;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts()}
+let cart=[];
+function add(id){const p=products.find(x=>x.id===id);if(p)cart.push(p);showCart()}
 function showCart(){
-let total=cart.reduce((s,p)=>s+p.price,0);
-document.getElementById("cartItems").innerHTML=cart.length?
-cart.map((p,i)=>`${p.name} - ${money(p.price)} <button onclick="removeItem(${i})">Remover</button>`).join("<br><br>"):
-"Seu carrinho está vazio.";
+const total=cart.reduce((s,p)=>s+finalPrice(p),0);
+document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>'<div class="cartline">'+p.name+' ('+p.code+') — '+money(finalPrice(p))+' <button class="remove" onclick="removeItem('+i+')">Remover</button></div>').join(""):"Seu carrinho está vazio.";
 document.getElementById("total").innerText="Total: "+money(total);
 }
-
-function removeItem(i){
-cart.splice(i,1);
-showCart();
-}
-
+function removeItem(i){cart.splice(i,1);showCart()}
 function checkout(){
-if(!cart.length){alert("Adicione um produto primeiro.");return;}
-let name=document.getElementById("customer").value.trim();
-let address=document.getElementById("address").value.trim();
-if(!name||!address){alert("Preencha seu nome e cidade/estado.");return;}
-
-let total=cart.reduce((s,p)=>s+p.price,0);
-let message="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\n\nNome: "+name+"\nEntrega: "+address+"\n\nProdutos:\n";
-cart.forEach(p=>message+=p.name+" - "+money(p.price)+"\n");
-message+="\nTotal dos produtos: "+money(total);
-message+="\n\nGostaria de confirmar disponibilidade, frete e formas de pagamento.";
-window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
+if(!cart.length){alert("Adicione um produto primeiro.");return}
+const name=document.getElementById("customer").value.trim(),address=document.getElementById("address").value.trim();
+if(!name||!address){alert("Preencha seu nome e cidade/estado.");return}
+let total=cart.reduce((s,p)=>s+finalPrice(p),0);
+let msg="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\nNome: "+name+"\nEntrega: "+address+"\n\n";
+cart.forEach(p=>msg+=p.name+"\nCódigo: "+p.code+"\nAplicação: "+p.models+" / "+p.years+"\nPreço: "+money(finalPrice(p))+"\nFornecedor de referência: "+p.source+"\n\n");
+msg+="Total estimado dos produtos: "+money(total)+"\nFavor confirmar estoque, compatibilidade, frete e formas de pagamento.";
+window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank");
 }
-
-showProducts();
-showCart();
+renderProducts();showCart();
 </script>
-</body>
-  
+</body></html>
