@@ -32,7 +32,7 @@ if(sort==="high")list.sort((a,b)=>(b.priceVerified?b.normalPrice:0)-(a.priceVeri
 document.getElementById("count").textContent=list.length+" produto(s) encontrado(s)";
 grid.innerHTML=list.length?list.map(p=>{
 let priceBlock='<p class="price-note">Preço e desconto em confirmação</p>';
-if(p.priceVerified){const rate=p.normalPrice<=200?20:p.normalPrice<=500?10:p.normalPrice<=1000?15:40;const promo=p.normalPrice*(1-rate/100);priceBlock='<p class="oldprice">Preço: <s>'+money(p.normalPrice)+'</s></p><span class="discount">'+rate+'% de desconto</span><p class="price">'+money(promo)+'</p>';}
+if(p.priceVerified){const rate=p.normalPrice<=200?20:p.normalPrice<=500?10:p.normalPrice<=1000?15:40;const promo=p.normalPrice*(1-rate/100);priceBlock='<p class="oldprice">Valor: <s>'+money(p.normalPrice)+'</s></p><span class="discount">'+rate+'% de desconto</span><p class="price">'+money(promo)+'</p>';}
 return '<article class="card"><div class="pic">'+(p.image?'<img src="'+p.image+'" alt="'+p.name+'" loading="lazy">':'Foto real em cadastro')+'</div><span class="tag">'+p.category+'</span><h3>'+p.name+'</h3><p class="details"><b>Marca:</b> '+(p.brand||'A confirmar')+'<br><b>Código:</b> '+(p.code||'Sob consulta')+'<br><b>Aplicação:</b> '+(p.application||'Confirmar modelo/ano antes da compra')+'</p>'+priceBlock+'<button class="add" onclick="addToCart('+p.id+')">Adicionar ao carrinho</button></article>';
 }).join(''):'<div class="empty">Nenhum produto encontrado. Tente outra busca.</div>';
 updateCart()
