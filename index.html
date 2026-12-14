@@ -59,6 +59,13 @@ Ofertas especiais por tempo limitado. Consulte disponibilidade, frete e compatib
 <strong id="total">Total: R$ 0,00</strong>
 <input id="customer" placeholder="Seu nome">
 <input id="address" placeholder="Cidade e estado para entrega">
+<label for="shipping" style="display:block;margin-top:8px;font-weight:bold">🚚 Escolha a modalidade de envio</label>
+<select id="shipping">
+<option value="Padrão — despacho em até 5 dias úteis; entrega estimada de 11 a 20 dias.">Envio padrão — mais econômico (11 a 20 dias)</option>
+<option value="FULL — entrega estimada em até 7 dias; sujeito à disponibilidade e confirmação do valor adicional.">FULL — entrega estimada em até 7 dias (taxa adicional)</option>
+<option value="FULL prioritário — entrega estimada em até 5 dias; sujeito à disponibilidade e confirmação do valor adicional.">FULL prioritário — entrega estimada em até 5 dias (taxa adicional)</option>
+</select>
+<p style="font-size:12px;line-height:1.5;color:#fff;margin:8px 0 0">Os prazos são estimativas. A disponibilidade da modalidade FULL, o valor adicional e o prazo para seu CEP serão confirmados pelo WhatsApp antes do pagamento.</p>
 <button onclick="checkout()">FINALIZAR PEDIDO PELO WHATSAPP</button>
 </section>
 </main>
@@ -103,9 +110,9 @@ if(!cart.length){alert("Adicione um produto primeiro.");return}
 const name=document.getElementById("customer").value.trim(),address=document.getElementById("address").value.trim();
 if(!name||!address){alert("Preencha seu nome e cidade/estado.");return}
 let total=cart.reduce((s,p)=>s+finalPrice(p),0);
-let msg="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\nNome: "+name+"\nEntrega: "+address+"\n\n";
+const shipping=document.getElementById("shipping").value;\nlet msg="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\nNome: "+name+"\nEntrega: "+address+"\nModalidade de envio escolhida: "+shipping+"\n\n";
 cart.forEach(p=>msg+=p.name+"\nCódigo: "+p.code+"\nAplicação: "+p.models+" / "+p.years+"\nPreço: "+money(finalPrice(p))+"\n\n");
-msg+="Total estimado dos produtos: "+money(total)+"\nFavor confirmar estoque, compatibilidade, frete e formas de pagamento.";
+msg+="Total estimado dos produtos: "+money(total)+"\nFavor confirmar estoque, compatibilidade, disponibilidade e valor do frete/modalidade FULL, prazo para meu CEP e formas de pagamento. Sei que a modalidade e os prazos dependem de confirmação.";
 window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank");
 }
 renderProducts();showCart();
