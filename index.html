@@ -1,125 +1,24 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUNDO PEÇAS ONLINE | Catálogo</title>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><title>MUNDO PEÇAS ONLINE</title>
 <style>
-:root{--navy:#101820;--yellow:#ffb000;--green:#168447;--bg:#f3f5f7}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#20252b}
-header{background:var(--navy);color:white;text-align:center;padding:28px 16px}header h1{margin:0;color:var(--yellow);font-size:28px}header p{margin:9px 0 0}
-.banner{background:var(--yellow);color:#171717;text-align:center;padding:13px;font-weight:bold}
-.container{max-width:1120px;margin:auto;padding:20px 16px}
-.notice{background:#fff8e6;border:1px solid #f2d58b;padding:13px;border-radius:10px;font-size:13px;line-height:1.5}
-.tools{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
-input,select{width:100%;padding:13px;border:1px solid #ccd2d8;border-radius:8px;font-size:15px;background:white}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
-.filters button{background:#e3e7eb;color:#20252b}.filters button.active{background:var(--navy);color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
-.product{background:white;border-radius:12px;padding:15px;box-shadow:0 3px 12px #0000000d;display:flex;flex-direction:column}
-.photo{width:100%;height:180px;object-fit:contain;border-radius:8px;background:#f0f2f4;display:block}
-.product h3{margin:13px 0 7px;font-size:17px}.meta{font-size:12px;color:#59636e;line-height:1.55}
-.old{text-decoration:line-through;color:#7a828a;font-size:13px;margin-top:12px}
-.price{font-size:23px;color:var(--green);font-weight:bold;margin:3px 0}
-.discount{font-size:12px;color:#a05c00;font-weight:bold}
-.source{font-size:12px;margin:10px 0;color:#244e82}
-a{color:#185c9d}
-button{border:0;border-radius:7px;padding:12px 15px;font-weight:bold;cursor:pointer}
-.buy{background:#168447;color:white;width:100%;margin-top:auto}
-.cart{background:var(--navy);color:white;padding:20px;border-radius:12px;margin-top:25px}
-.cart button{background:#168447;color:white;width:100%;margin-top:12px}
-.cartline{padding:8px 0;border-bottom:1px solid #ffffff22;font-size:14px}
-.remove{background:#48515a!important;width:auto!important;padding:5px 9px!important;margin:0 0 0 8px!important}
-footer{text-align:center;background:var(--navy);color:white;padding:25px;margin-top:30px;font-size:13px}
-.empty{background:white;padding:24px;border-radius:10px;text-align:center;color:#58616a}
-@media(min-width:650px){.tools{grid-template-columns:2fr 1fr}}
-</style>
-</head>
-<body>
-<header><h1>🔧 MUNDO PEÇAS ONLINE</h1><p>Peças automotivas, peças para motos e ferramentas</p></header>
-<div class="banner">🚚 ENVIAMOS PARA TODO O BRASIL · PEDIDOS PELO WHATSAPP</div>
-<main class="container">
-<div class="notice"><b>Condições promocionais da loja</b><br>
-Até R$ 200: 20% · Acima de R$ 200 até R$ 500: 10% · Acima de R$ 500 até R$ 1.000: 15% · Acima de R$ 1.000: 40%.<br>
-Ofertas especiais por tempo limitado. Consulte disponibilidade, frete e compatibilidade pelo WhatsApp.</div>
-<h2 style="text-align:center;margin:24px 0 8px">Catálogo de produtos</h2>
-<div class="tools">
-<input id="search" placeholder="Buscar produto, código ou modelo..." oninput="renderProducts()">
-<select id="category" onchange="renderProducts()"><option value="todos">Todas as categorias</option><option value="moto">Peças para motos</option><option value="carro">Peças para carros</option><option value="ferramentas">Ferramentas</option></select>
-</div>
-<div class="filters">
-<button class="active" onclick="setCategory('todos',this)">Todos</button>
-<button onclick="setCategory('moto',this)">Motos</button>
-<button onclick="setCategory('carro',this)">Carros</button>
-<button onclick="setCategory('ferramentas',this)">Ferramentas</button>
-</div>
-<div id="products" class="products"></div>
-<section class="cart">
-<h2>🛒 Seu pedido</h2><div id="cartItems">Seu carrinho está vazio.</div>
-<strong id="total">Total: R$ 0,00</strong>
-<input id="customer" placeholder="Seu nome">
-<input id="address" placeholder="Cidade e estado para entrega">
-<label for="shipping" style="display:block;margin-top:8px;font-weight:bold">🚚 Escolha a modalidade de envio</label>
-<select id="shipping">
-<option value="Padrão — despacho em até 5 dias úteis; entrega estimada de 11 a 20 dias.">Envio padrão — mais econômico (11 a 20 dias)</option>
-<option value="FULL — entrega estimada em até 7 dias; sujeito à disponibilidade e confirmação do valor adicional.">FULL — entrega estimada em até 7 dias (taxa adicional)</option>
-<option value="FULL prioritário — entrega estimada em até 5 dias; sujeito à disponibilidade e confirmação do valor adicional.">FULL prioritário — entrega estimada em até 5 dias (taxa adicional)</option>
-</select>
-<p style="font-size:12px;line-height:1.5;color:#fff;margin:8px 0 0">Os prazos são estimativas. A disponibilidade da modalidade FULL, o valor adicional e o prazo para seu CEP serão confirmados pelo WhatsApp antes do pagamento.</p>
-<button onclick="checkout()">FINALIZAR PEDIDO PELO WHATSAPP</button>
-</section>
-</main>
-<footer><b>MUNDO PEÇAS ONLINE</b><p>Atendimento pelo WhatsApp · © 2026</p></footer>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#111827}header{background:linear-gradient(120deg,#111827,#263449);color:white;text-align:center;padding:26px 14px}header h1{margin:0;font-size:clamp(24px,5vw,38px)}header p{color:#d1d5db;margin:8px 0 0}.wrap{max-width:1100px;margin:auto;padding:18px 14px}.tools,.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}input,select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #d1d5db}input{flex:1;min-width:180px}select{background:white}.tabs button{background:white;cursor:pointer}.tabs button.active{background:#111827;color:white}.count{font-size:14px;color:#6b7280}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:13px}.card{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:13px;display:flex;flex-direction:column;min-height:218px;box-shadow:0 2px 8px #00000008}.pic{height:76px;border-radius:10px;background:#fef3c7;display:grid;place-items:center;font-size:40px;margin-bottom:10px}.tag{font-size:11px;text-transform:uppercase;color:#6b7280}.card h3{font-size:15px;margin:6px 0 10px;flex:1}.price{font-size:19px;font-weight:800;margin:0 0 11px}.add{background:#f59e0b;border:0;font-weight:bold;cursor:pointer;width:100%}.cart{position:sticky;bottom:0;background:#111827;color:white;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 -4px 15px #0002}.cart button{background:#22c55e;color:#052e16;border:0;font-weight:800;cursor:pointer}.cart small{display:block;color:#d1d5db;margin-top:3px}footer{text-align:center;color:#6b7280;padding:20px;font-size:13px}.empty{background:white;padding:25px;border-radius:12px;text-align:center;color:#6b7280;grid-column:1/-1}@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:10px}.card h3{font-size:13px}.price{font-size:17px}}
+</style></head><body>
+<header><h1>MUNDO PEÇAS ONLINE</h1><p>Peças para carros, motos e ferramentas em um só lugar</p></header>
+<main class="wrap"><div class="tools"><input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"><select id="sort" aria-label="Ordenar produtos"><option value="default">Ordenar: padrão</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
+<nav class="tabs"><button class="active" data-cat="Todos">Todos (80)</button><button data-cat="Carros">Carros (30)</button><button data-cat="Motos">Motos (25)</button><button data-cat="Ferramentas">Ferramentas (25)</button></nav>
+<p class="count" id="count">80 produtos</p><section class="grid" id="products"></section></main>
+<div class="cart"><div><strong>🛒 Carrinho: <span id="qty">0</span> item(ns) · <span id="total">R$ 0,00</span></strong><small>Confira os itens antes de enviar o pedido.</small></div><button id="checkout">Enviar pedido pelo WhatsApp</button></div>
+<footer>Preços de referência para demonstração. Confirme disponibilidade, aplicação, estoque, frete e valor final antes de vender.</footer>
 <script>
-const whatsapp="5544991767762";
-const products=[
-{id:"MPO-MOT-0004",name:"Interruptor do freio dianteiro original Honda",category:"moto",brand:"Honda",models:"CG Titan 125, CG 150, CG 160 com freio a disco; CBX 250 Twister; CB 250F Twister 2016 a 2018; CB 300R; XR 250 Tornado; XRE 300 2010 a 2018; Biz 125 Mais/EX",years:"Confirmar versão e aplicação pelo chassi",code:"35340-KWB-601",reference:37.02,source:"",sourceName:"",img:"https://www.motomatsuo.com.br/upload/produto/imagem/b_interruptor-freio-dianteiro-cg-titan-125-150-160-original-honda-1946-2.webp"},
-{id:"MPO-FER-0001",name:"Maleta de ferramentas EDA com 148 peças",category:"ferramentas",brand:"EDA",models:"Uso geral, manutenção doméstica e pequenos reparos",years:"Não se aplica",code:"0DF",reference:219.90,source:"",sourceName:"",img:"https://images.tcdn.com.br/img/img_prod/1429048/maleta_kit_de_ferramentas_148_peas_eda_1_20251209091404_275a915dfcc9.jpg"},
-{id:"MPO-FER-0002",name:"Martelo tipo unha EDA com cabo de fibra de vidro",category:"ferramentas",brand:"EDA",models:"Uso geral; cabeça de 23 mm, cabo de 30 cm",years:"Não se aplica",code:"FEG0185",reference:26.45,source:"",sourceName:"",img:"https://images.tcdn.com.br/img/img_prod/625353/martelo_tipo_unha_cabo_de_fibra_de_vidro_23mm_11981_1_20201113123508.jpg"},
-{id:"MPO-FER-0003",name:"Alicate universal Belzer 8 polegadas",category:"ferramentas",brand:"Belzer",models:"Uso geral; ferramenta manual de aperto e corte",years:"Não se aplica",code:"Alicate universal 8 pol.",reference:63.90,source:"",sourceName:"",img:"https://diafer.vtexassets.com/arquivos/ids/184505/ALICATE-UNIVERSAL-COM-ISOLAMENTO-BELZER-8.jpg?v=637867663889000000"},
-{id:"MPO-MOT-0001",name:"Espelho retrovisor esquerdo Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"2018 a 2026",code:"88220KVSM21",reference:119.90,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_espelho_retrovisor_esquerdo_cg160_fan_cg160_start_1_20260724105234_5df947d6dc5e.png"},
-{id:"MPO-MOT-0002",name:"Filtro de ar original Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"Confirmar ano e versão pelo chassi",code:"17211KVSF00",reference:81.05,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_filtro_de_ar_cg125_cg150_cg160_cod_17211kvsf00_73_1_c04a52d7ae3e0361f3aae429b9c8acf0.png"},
-{id:"MPO-MOT-0003",name:"Farol / bloco óptico Honda CG 160",category:"moto",brand:"Honda",models:"CG 160",years:"2016 a 2021 (confirmar versão antes da compra)",code:"33120KVSF01",reference:551.72,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?categoria=67&loja=1114065&pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_farol_bloco_optico_cg160_cg150_cg125_fan_titan_original_honda_cod_33120kvsf01_119_1_b62f60bff6064821f5bd2addf7412de0.png"}
-];
-function discountRate(v){if(v<=200)return .20;if(v<=500)return .10;if(v<=1000)return .15;return .40}
-function money(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
-function finalPrice(p){return Math.round((p.reference*(1-discountRate(p.reference))+Number.EPSILON)*100)/100}
-function renderProducts(){
-const q=document.getElementById("search").value.toLowerCase();
-const cat=document.getElementById("category").value;
-const list=products.filter(p=>(cat==="todos"||p.category===cat)&&[p.name,p.code,p.models,p.brand].join(" ").toLowerCase().includes(q));
-document.getElementById("products").innerHTML=list.length?list.map(p=>`
-<article class="product">
-<img class="photo" src="${p.img}" alt="${p.name}" loading="lazy">
-<h3>${p.name}</h3>
-<div class="meta"><b>Código da loja:</b> ${p.id}<br><b>Marca:</b> ${p.brand}<br><b>Código da peça:</b> ${p.code}<br><b>Aplicação:</b> ${p.models}<br><b>Anos:</b> ${p.years}</div>
-<div class="old">De: ${money(p.reference)}</div>
-<div class="discount">${Math.round(discountRate(p.reference)*100)}% DE DESCONTO</div>
-<div class="price">${money(finalPrice(p))}</div>
-<div class="source">Oferta especial da MUNDO PEÇAS ONLINE</div>
-<button class="buy" onclick="add('${p.id}')">ADICIONAR AO CARRINHO</button>
-</article>`).join(""):'<div class="empty">Nenhum produto encontrado nesta categoria. Novidades em breve!</div>';
-}
-function setCategory(cat,btn){document.getElementById("category").value=cat;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts()}
-let cart=[];
-function add(id){const p=products.find(x=>x.id===id);if(p)cart.push(p);showCart()}
-function showCart(){
-const total=cart.reduce((s,p)=>s+finalPrice(p),0);
-document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>'<div class="cartline">'+p.name+' ('+p.code+') — '+money(finalPrice(p))+' <button class="remove" onclick="removeItem('+i+')">Remover</button></div>').join(""):"Seu carrinho está vazio.";
-document.getElementById("total").innerText="Total: "+money(total);
-}
-function removeItem(i){cart.splice(i,1);showCart()}
-function checkout(){
-if(!cart.length){alert("Adicione um produto primeiro.");return}
-const name=document.getElementById("customer").value.trim(),address=document.getElementById("address").value.trim();
-if(!name||!address){alert("Preencha seu nome e cidade/estado.");return}
-let total=cart.reduce((s,p)=>s+finalPrice(p),0);
-const shipping=document.getElementById("shipping").value;
-let msg="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\nNome: "+name+"\nEntrega: "+address+"\nModalidade de envio escolhida: "+shipping+"\n\n";
-cart.forEach(p=>msg+=p.name+"\nCódigo: "+p.code+"\nAplicação: "+p.models+" / "+p.years+"\nPreço: "+money(finalPrice(p))+"\n\n");
-msg+="Total estimado dos produtos: "+money(total)+"\nFavor confirmar estoque, compatibilidade, disponibilidade e valor do frete/modalidade FULL, prazo para meu CEP e formas de pagamento. Sei que a modalidade e os prazos dependem de confirmação.";
-window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank");
-}
-renderProducts();showCart();
-</script>
-</body></html>
+const PRODUCTS=[{"id":1,"name":"Retrovisor externo universal","category":"Carros","price":95.92,"emoji":"🪞"},{"id":2,"name":"Filtro de ar automotivo","category":"Carros","price":64.84,"emoji":"🔧"},{"id":3,"name":"Farol dianteiro automotivo","category":"Carros","price":468.96,"emoji":"💡"},{"id":4,"name":"Lanterna traseira","category":"Carros","price":189.9,"emoji":"🔴"},{"id":5,"name":"Palheta do limpador dianteiro","category":"Carros","price":39.9,"emoji":"🌧️"},{"id":6,"name":"Jogo de tapetes automotivos","category":"Carros","price":89.9,"emoji":"🚗"},{"id":7,"name":"Capa para volante","category":"Carros","price":34.9,"emoji":"⭕"},{"id":8,"name":"Manopla de câmbio","category":"Carros","price":29.9,"emoji":"⚙️"},{"id":9,"name":"Lâmpada LED automotiva","category":"Carros","price":59.9,"emoji":"💡"},{"id":10,"name":"Buzina automotiva","category":"Carros","price":49.9,"emoji":"📢"},{"id":11,"name":"Câmera de ré","category":"Carros","price":119.9,"emoji":"📷"},{"id":12,"name":"Sensor de estacionamento","category":"Carros","price":99.9,"emoji":"📡"},{"id":13,"name":"Calota aro 14 (unidade)","category":"Carros","price":39.9,"emoji":"🛞"},{"id":14,"name":"Macaco hidráulico","category":"Carros","price":159.9,"emoji":"🔩"},{"id":15,"name":"Chave de roda cruz","category":"Carros","price":49.9,"emoji":"🔧"},{"id":16,"name":"Triângulo de sinalização","category":"Carros","price":29.9,"emoji":"⚠️"},{"id":17,"name":"Cabo de chupeta","category":"Carros","price":69.9,"emoji":"🔋"},{"id":18,"name":"Carregador veicular USB","category":"Carros","price":24.9,"emoji":"🔌"},{"id":19,"name":"Suporte veicular para celular","category":"Carros","price":29.9,"emoji":"📱"},{"id":20,"name":"Capa protetora para banco","category":"Carros","price":99.9,"emoji":"🪑"},{"id":21,"name":"Filtro de óleo","category":"Carros","price":34.9,"emoji":"🛢️"},{"id":22,"name":"Pastilha de freio dianteira","category":"Carros","price":89.9,"emoji":"🛑"},{"id":23,"name":"Disco de freio","category":"Carros","price":179.9,"emoji":"⚙️"},{"id":24,"name":"Amortecedor dianteiro (unidade)","category":"Carros","price":289.9,"emoji":"🚘"},{"id":25,"name":"Correia dentada","category":"Carros","price":119.9,"emoji":"〰️"},{"id":26,"name":"Vela de ignição (unidade)","category":"Carros","price":24.9,"emoji":"⚡"},{"id":27,"name":"Bateria automotiva","category":"Carros","price":549.9,"emoji":"🔋"},{"id":28,"name":"Cabo de vela","category":"Carros","price":79.9,"emoji":"〰️"},{"id":29,"name":"Antena automotiva","category":"Carros","price":29.9,"emoji":"📶"},{"id":30,"name":"Capa para carro","category":"Carros","price":149.9,"emoji":"🚙"},{"id":31,"name":"Retrovisor para CG 160","category":"Motos","price":95.92,"emoji":"🪞"},{"id":32,"name":"Filtro de ar para CG 160","category":"Motos","price":64.84,"emoji":"🔧"},{"id":33,"name":"Farol para CG 160","category":"Motos","price":468.96,"emoji":"💡"},{"id":34,"name":"Pastilha de freio para moto","category":"Motos","price":39.9,"emoji":"🛑"},{"id":35,"name":"Lona de freio traseira","category":"Motos","price":34.9,"emoji":"⚙️"},{"id":36,"name":"Kit relação para moto","category":"Motos","price":139.9,"emoji":"⛓️"},{"id":37,"name":"Corrente de transmissão","category":"Motos","price":79.9,"emoji":"⛓️"},{"id":38,"name":"Pneu dianteiro para moto","category":"Motos","price":229.9,"emoji":"🛞"},{"id":39,"name":"Pneu traseiro para moto","category":"Motos","price":279.9,"emoji":"🛞"},{"id":40,"name":"Câmara de ar para moto","category":"Motos","price":39.9,"emoji":"⭕"},{"id":41,"name":"Manete de freio","category":"Motos","price":29.9,"emoji":"🛠️"},{"id":42,"name":"Manete de embreagem","category":"Motos","price":29.9,"emoji":"🛠️"},{"id":43,"name":"Manopla de guidão","category":"Motos","price":24.9,"emoji":"🏍️"},{"id":44,"name":"Cabo de acelerador","category":"Motos","price":34.9,"emoji":"〰️"},{"id":45,"name":"Cabo de embreagem","category":"Motos","price":34.9,"emoji":"〰️"},{"id":46,"name":"Vela de ignição para moto","category":"Motos","price":22.9,"emoji":"⚡"},{"id":47,"name":"Bateria para motocicleta","category":"Motos","price":189.9,"emoji":"🔋"},{"id":48,"name":"Piscas dianteiros (par)","category":"Motos","price":49.9,"emoji":"🟠"},{"id":49,"name":"Lanterna traseira para moto","category":"Motos","price":69.9,"emoji":"🔴"},{"id":50,"name":"Buzina para moto","category":"Motos","price":29.9,"emoji":"📢"},{"id":51,"name":"Protetor de motor","category":"Motos","price":89.9,"emoji":"🛡️"},{"id":52,"name":"Bagageiro para moto","category":"Motos","price":119.9,"emoji":"🧳"},{"id":53,"name":"Baú traseiro para moto","category":"Motos","price":199.9,"emoji":"🧳"},{"id":54,"name":"Capa para banco de moto","category":"Motos","price":39.9,"emoji":"🪑"},{"id":55,"name":"Capa de chuva para motociclista","category":"Motos","price":79.9,"emoji":"🌧️"},{"id":56,"name":"Furadeira elétrica","category":"Ferramentas","price":189.9,"emoji":"🛠️"},{"id":57,"name":"Parafusadeira a bateria","category":"Ferramentas","price":249.9,"emoji":"🔩"},{"id":58,"name":"Jogo de brocas","category":"Ferramentas","price":49.9,"emoji":"🧰"},{"id":59,"name":"Jogo de bits para parafusadeira","category":"Ferramentas","price":29.9,"emoji":"🔧"},{"id":60,"name":"Chave de impacto","category":"Ferramentas","price":399.9,"emoji":"⚙️"},{"id":61,"name":"Jogo de chaves combinadas","category":"Ferramentas","price":89.9,"emoji":"🔑"},{"id":62,"name":"Jogo de chaves Allen","category":"Ferramentas","price":29.9,"emoji":"🔧"},{"id":63,"name":"Jogo de chaves Torx","category":"Ferramentas","price":39.9,"emoji":"🔧"},{"id":64,"name":"Kit de soquetes e catraca","category":"Ferramentas","price":119.9,"emoji":"🧰"},{"id":65,"name":"Chave de roda telescópica","category":"Ferramentas","price":59.9,"emoji":"🔩"},{"id":66,"name":"Alicate universal","category":"Ferramentas","price":29.9,"emoji":"🗜️"},{"id":67,"name":"Alicate de pressão","category":"Ferramentas","price":39.9,"emoji":"🗜️"},{"id":68,"name":"Martelo de unha","category":"Ferramentas","price":34.9,"emoji":"🔨"},{"id":69,"name":"Marreta","category":"Ferramentas","price":59.9,"emoji":"🔨"},{"id":70,"name":"Trena de 5 metros","category":"Ferramentas","price":19.9,"emoji":"📏"},{"id":71,"name":"Nível de bolha","category":"Ferramentas","price":29.9,"emoji":"📐"},{"id":72,"name":"Esmerilhadeira angular","category":"Ferramentas","price":229.9,"emoji":"⚙️"},{"id":73,"name":"Serra tico-tico","category":"Ferramentas","price":249.9,"emoji":"🪚"},{"id":74,"name":"Serra circular","category":"Ferramentas","price":399.9,"emoji":"🪚"},{"id":75,"name":"Lixadeira orbital","category":"Ferramentas","price":219.9,"emoji":"🛠️"},{"id":76,"name":"Compressor de ar portátil","category":"Ferramentas","price":169.9,"emoji":"💨"},{"id":77,"name":"Pistola de pintura","category":"Ferramentas","price":149.9,"emoji":"🎨"},{"id":78,"name":"Jogo de ferramentas 100 peças","category":"Ferramentas","price":159.9,"emoji":"🧰"},{"id":79,"name":"Chave ajustável inglesa","category":"Ferramentas","price":39.9,"emoji":"🔧"},{"id":80,"name":"Torquímetro","category":"Ferramentas","price":189.9,"emoji":"⚙️"}];
+const WHATSAPP_NUMBER="5544991767762";
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let category="Todos";const cart=new Map();const grid=document.getElementById("products");
+function render(){let list=PRODUCTS.filter(p=>(category==="Todos"||p.category===category)&&p.name.toLowerCase().includes(document.getElementById("search").value.toLowerCase()));const sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("count").textContent=list.length+" produto(s) encontrado(s)";grid.innerHTML=list.length?list.map(p=>'<article class="card"><div class="pic">'+p.emoji+'</div><span class="tag">'+p.category+'</span><h3>'+p.name+'</h3><p class="price">'+money(p.price)+'</p><button class="add" onclick="addToCart('+p.id+')">Adicionar ao carrinho</button></article>').join(""):'<div class="empty">Nenhum produto encontrado. Tente outra busca.</div>';updateCart()}
+function addToCart(id){cart.set(id,(cart.get(id)||0)+1);updateCart()}
+function updateCart(){let qty=0,total=0;for(const[id,n]of cart){const p=PRODUCTS.find(x=>x.id===id);qty+=n;total+=p.price*n}document.getElementById("qty").textContent=qty;document.getElementById("total").textContent=money(total)}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.getElementById("search").addEventListener("input",render);document.getElementById("sort").addEventListener("change",render);
+document.getElementById("checkout").addEventListener("click",()=>{if(!cart.size){alert("Adicione pelo menos um produto ao carrinho.");return}const lines=["Olá! Quero fazer este pedido na MUNDO PEÇAS ONLINE:",""];let total=0;for(const[id,n]of cart){const p=PRODUCTS.find(x=>x.id===id);lines.push(n+"x "+p.name+" — "+money(p.price*n));total+=p.price*n}lines.push("", "Total estimado: "+money(total),"Por favor, confirme disponibilidade, frete e valor final.");window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(lines.join("\n")),"_blank")});
+render();
+</script></body></html>
