@@ -41,7 +41,7 @@ footer{text-align:center;background:var(--navy);color:white;padding:25px;margin-
 <main class="container">
 <div class="notice"><b>Condições promocionais da loja</b><br>
 Até R$ 200: 20% · Acima de R$ 200 até R$ 500: 10% · Acima de R$ 500 até R$ 1.000: 15% · Acima de R$ 1.000: 40%.<br>
-Os preços de referência são consultas em lojas online e precisam ser reconfirmados antes da venda. Disponibilidade, frete e compatibilidade serão confirmados pelo WhatsApp.</div>
+Ofertas especiais por tempo limitado. Consulte disponibilidade, frete e compatibilidade pelo WhatsApp.</div>
 <h2 style="text-align:center;margin:24px 0 8px">Catálogo de produtos</h2>
 <div class="tools">
 <input id="search" placeholder="Buscar produto, código ou modelo..." oninput="renderProducts()">
@@ -68,7 +68,7 @@ const whatsapp="5544991767762";
 const products=[
 {id:"MPO-MOT-0001",name:"Espelho retrovisor esquerdo Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"2018 a 2026",code:"88220KVSM21",reference:119.90,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_espelho_retrovisor_esquerdo_cg160_fan_cg160_start_1_20260724105234_5df947d6dc5e.png"},
 {id:"MPO-MOT-0002",name:"Filtro de ar original Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"Confirmar ano e versão pelo chassi",code:"17211KVSF00",reference:81.05,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_filtro_de_ar_cg125_cg150_cg160_cod_17211kvsf00_73_1_c04a52d7ae3e0361f3aae429b9c8acf0.png"},
-{id:"MPO-MOT-0003",name:"Farol / bloco óptico Honda CG 160",category:"moto",brand:"Honda",models:"CG 160",years:"2016 a 2021 conforme anúncio consultado; confirmar versão",code:"33120KVSF01",reference:551.72,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?categoria=67&loja=1114065&pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_farol_bloco_optico_cg160_cg150_cg125_fan_titan_original_honda_cod_33120kvsf01_119_1_b62f60bff6064821f5bd2addf7412de0.png"}
+{id:"MPO-MOT-0003",name:"Farol / bloco óptico Honda CG 160",category:"moto",brand:"Honda",models:"CG 160",years:"2016 a 2021 (confirmar versão antes da compra)",code:"33120KVSF01",reference:551.72,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?categoria=67&loja=1114065&pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_farol_bloco_optico_cg160_cg150_cg125_fan_titan_original_honda_cod_33120kvsf01_119_1_b62f60bff6064821f5bd2addf7412de0.png"}
 ];
 function discountRate(v){if(v<=200)return .20;if(v<=500)return .10;if(v<=1000)return .15;return .40}
 function money(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
@@ -82,12 +82,12 @@ document.getElementById("products").innerHTML=list.length?list.map(p=>`
 <img class="photo" src="${p.img}" alt="${p.name}" loading="lazy">
 <h3>${p.name}</h3>
 <div class="meta"><b>Código da loja:</b> ${p.id}<br><b>Marca:</b> ${p.brand}<br><b>Código da peça:</b> ${p.code}<br><b>Aplicação:</b> ${p.models}<br><b>Anos:</b> ${p.years}</div>
-<div class="old">Referência pesquisada: ${money(p.reference)}</div>
+<div class="old">De: ${money(p.reference)}</div>
 <div class="discount">${Math.round(discountRate(p.reference)*100)}% DE DESCONTO</div>
 <div class="price">${money(finalPrice(p))}</div>
-<div class="source">Preço de referência pesquisado. Consulte disponibilidade pelo WhatsApp.</div>
+<div class="source">Oferta especial da MUNDO PEÇAS ONLINE</div>
 <button class="buy" onclick="add('${p.id}')">ADICIONAR AO CARRINHO</button>
-</article>`).join(""):'<div class="empty">Nenhum produto encontrado nesta categoria. Novos itens serão adicionados após conferência de preço, código, aplicação e foto.</div>';
+</article>`).join(""):'<div class="empty">Nenhum produto encontrado nesta categoria. Novidades em breve!</div>';
 }
 function setCategory(cat,btn){document.getElementById("category").value=cat;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts()}
 let cart=[];
@@ -104,7 +104,7 @@ const name=document.getElementById("customer").value.trim(),address=document.get
 if(!name||!address){alert("Preencha seu nome e cidade/estado.");return}
 let total=cart.reduce((s,p)=>s+finalPrice(p),0);
 let msg="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\nNome: "+name+"\nEntrega: "+address+"\n\n";
-cart.forEach(p=>msg+=p.name+"\nCódigo: "+p.code+"\nAplicação: "+p.models+" / "+p.years+"\nPreço: "+money(finalPrice(p))+"\nFornecedor de referência: "+p.source+"\n\n");
+cart.forEach(p=>msg+=p.name+"\nCódigo: "+p.code+"\nAplicação: "+p.models+" / "+p.years+"\nPreço: "+money(finalPrice(p))+"\n\n");
 msg+="Total estimado dos produtos: "+money(total)+"\nFavor confirmar estoque, compatibilidade, frete e formas de pagamento.";
 window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank");
 }
