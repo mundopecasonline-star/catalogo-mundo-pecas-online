@@ -114,7 +114,8 @@ if(!cart.length){alert("Adicione um produto primeiro.");return}
 const name=document.getElementById("customer").value.trim(),address=document.getElementById("address").value.trim();
 if(!name||!address){alert("Preencha seu nome e cidade/estado.");return}
 let total=cart.reduce((s,p)=>s+finalPrice(p),0);
-const shipping=document.getElementById("shipping").value;\nlet msg="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\nNome: "+name+"\nEntrega: "+address+"\nModalidade de envio escolhida: "+shipping+"\n\n";
+const shipping=document.getElementById("shipping").value;
+let msg="Olá! Quero fazer um pedido na MUNDO PEÇAS ONLINE.\nNome: "+name+"\nEntrega: "+address+"\nModalidade de envio escolhida: "+shipping+"\n\n";
 cart.forEach(p=>msg+=p.name+"\nCódigo: "+p.code+"\nAplicação: "+p.models+" / "+p.years+"\nPreço: "+money(finalPrice(p))+"\n\n");
 msg+="Total estimado dos produtos: "+money(total)+"\nFavor confirmar estoque, compatibilidade, disponibilidade e valor do frete/modalidade FULL, prazo para meu CEP e formas de pagamento. Sei que a modalidade e os prazos dependem de confirmação.";
 window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank");
