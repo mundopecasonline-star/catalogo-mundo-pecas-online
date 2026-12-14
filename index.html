@@ -17,7 +17,7 @@ input,select{width:100%;padding:13px;border:1px solid #ccd2d8;border-radius:8px;
 .filters button{background:#e3e7eb;color:#20252b}.filters button.active{background:var(--navy);color:white}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
 .product{background:white;border-radius:12px;padding:15px;box-shadow:0 3px 12px #0000000d;display:flex;flex-direction:column}
-.photo{height:170px;border-radius:8px;background:#f0f2f4;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#68717b;font-size:13px}
+.photo{width:100%;height:180px;object-fit:contain;border-radius:8px;background:#f0f2f4;display:block}
 .product h3{margin:13px 0 7px;font-size:17px}.meta{font-size:12px;color:#59636e;line-height:1.55}
 .old{text-decoration:line-through;color:#7a828a;font-size:13px;margin-top:12px}
 .price{font-size:23px;color:var(--green);font-weight:bold;margin:3px 0}
@@ -66,9 +66,9 @@ Os preços de referência são consultas em lojas online e precisam ser reconfir
 <script>
 const whatsapp="5544991767762";
 const products=[
-{id:"MPO-MOT-0001",name:"Espelho retrovisor esquerdo Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"2018 a 2026",code:"88220KVSM21",reference:119.90,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",photoNote:"Foto real disponível na página do fornecedor"},
-{id:"MPO-MOT-0002",name:"Filtro de ar original Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"Confirmar ano e versão pelo chassi",code:"17211KVSF00",reference:81.05,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",photoNote:"Foto real disponível na página do fornecedor"},
-{id:"MPO-MOT-0003",name:"Farol / bloco óptico Honda CG 160",category:"moto",brand:"Honda",models:"CG 160",years:"2016 a 2021 conforme anúncio consultado; confirmar versão",code:"33120KVSF01",reference:551.72,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?categoria=67&loja=1114065&pg=3",sourceName:"MotoParts Peças Honda",photoNote:"Foto real disponível na página do fornecedor"}
+{id:"MPO-MOT-0001",name:"Espelho retrovisor esquerdo Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"2018 a 2026",code:"88220KVSM21",reference:119.90,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_espelho_retrovisor_esquerdo_cg160_fan_cg160_start_1_20260724105234_5df947d6dc5e.png"},
+{id:"MPO-MOT-0002",name:"Filtro de ar original Honda CG 160",category:"moto",brand:"Honda",models:"CG 160 Titan, Fan, Start e Cargo",years:"Confirmar ano e versão pelo chassi",code:"17211KVSF00",reference:81.05,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_filtro_de_ar_cg125_cg150_cg160_cod_17211kvsf00_73_1_c04a52d7ae3e0361f3aae429b9c8acf0.png"},
+{id:"MPO-MOT-0003",name:"Farol / bloco óptico Honda CG 160",category:"moto",brand:"Honda",models:"CG 160",years:"2016 a 2021 conforme anúncio consultado; confirmar versão",code:"33120KVSF01",reference:551.72,source:"https://www.pecasmotopartshonda.com.br/pecas-150cc-a-190cc/cg-160?categoria=67&loja=1114065&pg=3",sourceName:"MotoParts Peças Honda",img:"https://images.tcdn.com.br/img/img_prod/1114065/90_farol_bloco_optico_cg160_cg150_cg125_fan_titan_original_honda_cod_33120kvsf01_119_1_b62f60bff6064821f5bd2addf7412de0.png"}
 ];
 function discountRate(v){if(v<=200)return .20;if(v<=500)return .10;if(v<=1000)return .15;return .40}
 function money(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
@@ -79,13 +79,13 @@ const cat=document.getElementById("category").value;
 const list=products.filter(p=>(cat==="todos"||p.category===cat)&&[p.name,p.code,p.models,p.brand].join(" ").toLowerCase().includes(q));
 document.getElementById("products").innerHTML=list.length?list.map(p=>`
 <article class="product">
-<div class="photo">📷<br>${p.photoNote}<br><a href="${p.source}" target="_blank" rel="noopener">Abrir foto no fornecedor</a></div>
+<img class="photo" src="${p.img}" alt="${p.name}" loading="lazy">
 <h3>${p.name}</h3>
 <div class="meta"><b>Código da loja:</b> ${p.id}<br><b>Marca:</b> ${p.brand}<br><b>Código da peça:</b> ${p.code}<br><b>Aplicação:</b> ${p.models}<br><b>Anos:</b> ${p.years}</div>
 <div class="old">Referência pesquisada: ${money(p.reference)}</div>
 <div class="discount">${Math.round(discountRate(p.reference)*100)}% DE DESCONTO</div>
 <div class="price">${money(finalPrice(p))}</div>
-<div class="source">Preço consultado em: ${p.sourceName}<br><a href="${p.source}" target="_blank" rel="noopener">Conferir preço, estoque e imagens</a></div>
+<div class="source">Preço de referência pesquisado. Consulte disponibilidade pelo WhatsApp.</div>
 <button class="buy" onclick="add('${p.id}')">ADICIONAR AO CARRINHO</button>
 </article>`).join(""):'<div class="empty">Nenhum produto encontrado nesta categoria. Novos itens serão adicionados após conferência de preço, código, aplicação e foto.</div>';
 }
